@@ -1,0 +1,24 @@
+#cloud-config
+write_files:
+- path: /var/www/html/index.html
+  permissions: '0644'
+  content: |
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+      <meta charset="UTF-8">
+      <title>Clopro 2</title>
+    </head>
+    <body>
+      <h1>LAMP instance group</h1>
+      <p>Server: SERVER_NAME</p>
+      <a href="${image_url}">
+        <img src="${image_url}" alt="Picture from Object Storage" width="400">
+      </a>
+    </body>
+    </html>
+
+runcmd:
+- sed -i "s/SERVER_NAME/$(hostname)/g" /var/www/html/index.html
+- systemctl enable apache2
+- systemctl restart apache2
